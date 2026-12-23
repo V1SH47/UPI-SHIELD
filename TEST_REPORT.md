@@ -33,7 +33,7 @@
 - MySQL app connectivity, database/account creation, or migration against MySQL. MySQL service `MySQL80` is running, but root login returned error 1045 for the supplied password. This session lacks Windows Administrator access to reset the account.
 - The local MySQL reset helper was syntax-parsed but not executed; its UAC launch did not provide an elevated session.
 - Keyboard/accessibility audit, browser engines other than Edge, and responsive sizes beyond the tested 390 px mobile and 1440 px desktop viewports.
-- GitHub authentication, publication, production hosting, or live deployment.
+- Public GitHub release, production hosting, or live deployment. The source was pushed to the private GitHub repository on `main`.
 
 ## Model findings
 

@@ -2,7 +2,7 @@
 
 ## UPI Shield 0.1.0 — development preview
 
-This is a development preview. A private GitHub repository was created; the project has not been released publicly or deployed online.
+This is a development preview. Source is published in a private GitHub repository; there is no public release or live deployment.
 
 ### Included
 

@@ -2,7 +2,7 @@
 
 ## Current state
 
-No public hosting account, production database, domain, GitHub remote, or live URL is configured. This app has not been deployed. MySQL was not tested; the automated suite and migration checks use SQLite.
+No public hosting account, production database, domain, or live URL is configured. The private GitHub repository contains the source, but the app has not been deployed. MySQL was not tested; the automated suite and migration checks use SQLite.
 
 ## Local setup
 
@@ -67,11 +67,11 @@ Railway currently recommends its Railpack build/start workflow. Its older `railw
 Before creating a remote or pushing:
 
 1. Complete the full secret scan and inspect all staged files.
-2. Review PaySim CC BY-SA obligations for the model and reports. Attribution is documented; Creative Commons' conservative AI-training guidance recommends sharing model weights under the source license when publicly released.
+2. Review PaySim CC BY-SA obligations for the model and reports. Attribution is documented. Creative Commons' conservative [AI-training guidance](https://creativecommons.org/wp-content/uploads/2025/05/Using-CC-licensed-Works-for-AI-Training.pdf) recommends that publicly shared models trained on ShareAlike material use the same license, while describing this as a conservative approach.
 3. Confirm no raw dataset, local database, `.env`, personal email, or cache is staged.
 4. Check whether `UPI-SHIELD` exists on the authenticated account before creating a repository.
 5. Keep the repository private until the public-release license review is complete; never overwrite existing history.
 
-Current status: GitHub authentication succeeded, no same-named repository existed, and a new [private repository](https://github.com/V1SH47/UPI-SHIELD) was created. Public release and live deployment remain pending.
+Current status: the source is pushed to the [private repository](https://github.com/V1SH47/UPI-SHIELD) on `main`. Public release and live deployment remain pending.
 
 The current `pip-audit` review has one low-severity Pillow advisory open. The vulnerable image operation is not used by this app, but check for the published fix and rerun the audit before deployment.

@@ -29,7 +29,7 @@ At the validation-selected high-sensitivity threshold, held-out test recall is 8
 - MySQL password reset was not performed by this session. Service `MySQL80` is running, but root login returned error 1045. A secure reset helper was added at `scripts/reset_local_mysql_root.ps1` and passed a PowerShell syntax parse; the UAC launch did not yield an elevated session. Run it from Administrator PowerShell, then create a separate app account. The app has only been migrated/tested on SQLite.
 - No MySQL app user/database has been configured or tested.
 - The browser workflow was tested at 1440 px desktop and 390 px mobile using Edge; keyboard/accessibility checks and other browser engines remain open.
-- The private GitHub remote is being prepared for the verified source. Public release remains gated on a complete license review of the model and dataset-derived artifacts.
+- The source is pushed to the private GitHub repository on `main`. Public release remains gated on a complete license review of the model and dataset-derived artifacts.
 - Railway Free is the recommended academic-demo candidate after a current plan review, but no hosting account, production database, or public URL is configured; the app is not deployed.
 - A common credential-token scan found only documentation placeholders and test fixtures. Complete secret and dataset/model license reviews are still required before publishing.
 
