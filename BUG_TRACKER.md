@@ -16,4 +16,4 @@
 | ISSUE-012 | OPEN | Dependency audit flags Pillow 13.0.0 for GHSA-rr9w-vmjp-9cg9 (reported as CVE-2026-137940). | Pillow's advisory lists 13.1.0 as patched, but the configured package index offers only 13.0.0. Current app has no image uploads or ImageMath calls; recheck and upgrade before production. |
 | ISSUE-013 | RESOLVED | Railway's generic `mysql://` service URL would select the absent default MySQLdb driver. | `config.normalize_database_url` now rewrites the scheme to `mysql+pymysql://`; unit tests cover it. A live Railway URL remains unverified. |
 
-No other defects were observed in the latest 46-test SQLite run. The dependency advisory remains open; this statement does not cover MySQL or live deployment.
+No other defects were observed in the latest 50-test SQLite run. The dependency advisory remains open; this statement does not cover MySQL or live deployment.

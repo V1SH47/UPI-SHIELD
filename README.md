@@ -1,12 +1,13 @@
 # UPI Shield
 
-UPI Shield is an academic prototype that scores UPI-like transaction inputs with a machine learning model trained on the synthetic PaySim mobile-money dataset. It is not connected to UPI, NPCI, a bank, or a payment account. It does not block payments. Never enter a real UPI PIN, OTP, banking password, account number, or other financial credential.
+UPI Shield now has a public consumer safety checker for common UPI scam warning signs. It gives guidance from the answers selected by the visitor; it cannot verify a person, QR code, payment request, or transaction. The separate merchant-style transaction scoring area is still an academic prototype trained on synthetic PaySim mobile-money data. The app is not connected to UPI, NPCI, a bank, or a payment account and cannot block payments. Never enter a real UPI PIN, OTP, banking password, account number, or other financial credential.
 
 PaySim is a research proxy, not UPI data. Its labels, synthetic behavior, time period, and feature set do not establish real-world UPI fraud performance.
 
 ## Features
 
 - Account registration, login, logout, password hashing, CSRF protection, and role-based admin pages.
+- Public `/safety/check` guidance that works without an account and does not save answers to the app database.
 - Transaction analysis using a saved XGBoost model and the same fitted preprocessing pipeline used during training.
 - Model-generated risk score, risk category, and per-feature TreeSHAP contributions.
 - Per-user transaction history, type/status filters, CSV export, and access checks.
@@ -95,7 +96,7 @@ flask --app app:create_app sync-model
 flask --app app:create_app run --debug
 ```
 
-Open `http://127.0.0.1:5000`, create an account, and use transaction analysis. To create an admin from a private terminal, run `flask --app app:create_app create-admin`; the command prompts for credentials and does not put the password in shell history. Do not expose the Flask development server to the public internet.
+Open `http://127.0.0.1:5000/safety/check` to use the consumer checker without an account. Open `http://127.0.0.1:5000` to sign in or create an account for the separate PaySim research demo. To create an admin from a private terminal, run `flask --app app:create_app create-admin`; the command prompts for credentials and does not put the password in shell history. Do not expose the Flask development server to the public internet.
 
 ### Optional local MySQL
 
@@ -117,13 +118,15 @@ Run the automated suite with:
 python -m pytest -q
 ```
 
-Latest result: **46 passed, 0 failed, 0 warnings**. Tests use temporary SQLite databases and cover model inference, PaySim type encoding, persistence, auth and password updates, history type/ID filters, validation, alert creation, user boundaries, admin access, CSRF, security headers, health checks, and MySQL URL normalization. A Playwright smoke workflow also passed in installed Edge at desktop and mobile viewport sizes. MySQL integration and other browser engines are not verified. See [TEST_REPORT.md](TEST_REPORT.md), [PROJECT_REQUIREMENTS_CHECKLIST.md](PROJECT_REQUIREMENTS_CHECKLIST.md), and [BUG_TRACKER.md](BUG_TRACKER.md).
+Latest result: **50 passed, 0 failed, 0 warnings**. Tests use temporary SQLite databases and cover model inference, PaySim type encoding, persistence, auth and password updates, history type/ID filters, validation, alert creation, user boundaries, admin access, CSRF, security headers, health checks, MySQL URL normalization, and public consumer safety guidance. An Edge check also passed the safety form at a 390 px mobile viewport. MySQL integration and other browser engines are not verified. See [TEST_REPORT.md](TEST_REPORT.md), [PROJECT_REQUIREMENTS_CHECKLIST.md](PROJECT_REQUIREMENTS_CHECKLIST.md), and [BUG_TRACKER.md](BUG_TRACKER.md).
 
 To run the optional Edge smoke check, install development tools with `python -m pip install -r requirements-dev.txt`, start the app with an isolated SQLite database, then run `python qa/browser_smoke.py`. Set `UPI_SHIELD_BASE_URL` and `UPI_SHIELD_BROWSER_PATH` if the local address or Edge path differs.
 
 ## Production status
 
 GitHub repository: [V1SH47/UPI-SHIELD](https://github.com/V1SH47/UPI-SHIELD) (private while the public-release license review is completed). The app has not been deployed; there is no public application URL or production database. Railway Free is the current recommended academic-demo candidate because it has MySQL and a usage cap; its sleep/availability limits are documented in [DEPLOYMENT.md](DEPLOYMENT.md). Live deployment needs Railway authorization and production database configuration.
+
+The consumer guidance page can run locally today. It is not a bank-connected fraud prevention service. See [the real-world product plan](docs/REAL_WORLD_PRODUCT_PLAN.md) for the consumer, merchant, and provider integration paths and their current limits.
 
 ## Limitations and future work
 

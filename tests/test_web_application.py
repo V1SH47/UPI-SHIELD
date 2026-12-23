@@ -211,6 +211,40 @@ def test_health_check_uses_database_connection(app) -> None:
     assert response.json == {"database": "connected", "status": "ok"}
 
 
+def test_public_safety_check_is_available_without_an_account(client) -> None:
+    response = client.get("/safety/check")
+    assert response.status_code == 200
+    assert b"Pause before you pay." in response.data
+    assert b"Read NPCI fraud awareness" in response.data
+    assert b"UPI ID, phone number, QR image" in response.data
+
+
+def test_homepage_opens_the_public_safety_check_without_an_account(client) -> None:
+    response = client.get("/")
+    assert response.status_code == 302
+    assert response.headers["Location"].endswith("/safety/check")
+
+
+def test_safety_check_warns_about_pin_and_does_not_store_answers(client, app) -> None:
+    response = client.post(
+        "/safety/check",
+        data={"scenario": "receive", "pin_to_receive": "y", "qr_to_receive": "y"},
+    )
+    assert response.status_code == 200
+    assert b"Pause. Do not approve this request." in response.data
+    assert b"A UPI PIN should not be needed" in response.data
+    assert b"Scanning a QR code and entering a UPI PIN is for making a payment" in response.data
+    with app.app_context():
+        assert db.session.scalar(db.select(db.func.count(Transaction.id))) == 0
+
+
+def test_safety_check_does_not_claim_that_unflagged_request_is_safe(client) -> None:
+    response = client.post("/safety/check", data={"scenario": "receive"})
+    assert response.status_code == 200
+    assert b"No listed warning sign was selected." in response.data
+    assert b"does not establish that the person, request, or payment is safe" in response.data
+
+
 def test_profile_password_update_requires_current_password(client, app) -> None:
     register(client, "student", "student@example.com")
     values = {

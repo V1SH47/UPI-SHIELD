@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}UPI safety check · UPI Shield{% endblock %}
+{% block page_name %}UPI safety check{% endblock %}
+{% block content %}
+<section class="safety-hero">
+  <div class="safety-kicker"><span aria-hidden="true">●</span> FREE · NO ACCOUNT REQUIRED</div>
+  <h1>Pause before you pay.</h1>
+  <p>Answer a few questions about what someone is asking you to do. This check flags common warning signs and gives you safer next steps.</p>
+</section>
+
+{% if assessment %}
+<section class="safety-result safety-result-{{ assessment.level }}" aria-live="polite" aria-labelledby="assessment-title">
+  <div class="safety-result-heading">
+    <span class="safety-result-mark" aria-hidden="true">{% if assessment.level == 'warning' %}!{% elif assessment.level == 'caution' %}·{% else %}i{% endif %}</span>
+    <div><div class="safety-kicker">{% if assessment.level == 'warning' %}STOP AND CHECK{% elif assessment.level == 'caution' %}TAKE A MOMENT{% else %}GENERAL GUIDANCE{% endif %}</div><h2 id="assessment-title">{{ assessment.title }}</h2></div>
+  </div>
+  <p class="safety-result-summary">{{ assessment.summary }}</p>
+  {% if assessment.reasons %}<ul class="safety-reasons">{% for reason in assessment.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>{% endif %}
+  <h3>What to do next</h3>
+  <ol class="safety-next-steps">{% for step in assessment.next_steps %}<li>{{ step }}</li>{% endfor %}</ol>
+  {% if assessment.level == 'warning' %}<div class="safety-emergency"><strong>If money has already left your account</strong><span>Call the national cyber fraud helpline at <a href="tel:1930">1930</a> promptly, and report it at <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>. Also contact your bank and UPI app.</span></div>{% endif %}
+</section>
+{% endif %}
+
+<div class="safety-columns">
+  <section class="safety-card" aria-labelledby="safety-form-title">
+    <div class="safety-card-heading"><span class="safety-step">1</span><div><h2 id="safety-form-title">What is happening?</h2><p>Choose the situation and tick every statement that applies.</p></div></div>
+    <form method="post" class="safety-form">
+      {{ form.hidden_tag() }}
+      <div class="field safety-scenario">{{ form.scenario.label }}{{ form.scenario(autocomplete='off', aria_describedby='scenario-help') }}<small id="scenario-help">This helps frame the guidance. It does not identify or verify anyone.</small>{% for error in form.scenario.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+      <fieldset class="safety-checks"><legend>Are they asking you to…</legend>
+        <label class="safety-option">{{ form.pin_to_receive() }}<span><strong>Enter your UPI PIN to receive money or a refund</strong><small>A PIN authorizes a payment from your account.</small></span></label>
+        <label class="safety-option">{{ form.qr_to_receive() }}<span><strong>Scan their QR code and enter your PIN to receive money</strong><small>Scanning and entering a PIN authorizes a payment; it is not a way to receive money.</small></span></label>
+        <label class="safety-option">{{ form.asked_for_pin_or_otp() }}<span><strong>Tell or message them your UPI PIN or OTP</strong><small>Never share these codes with another person.</small></span></label>
+        <label class="safety-option">{{ form.remote_access() }}<span><strong>Install an app or share your screen so they can “help”</strong><small>This may expose what is on your device, including payment activity.</small></span></label>
+        <label class="safety-option">{{ form.approve_request_to_receive() }}<span><strong>Approve a payment request they describe as money coming to you</strong><small>Check the exact action, payee, and amount in your own UPI app.</small></span></label>
+        <label class="safety-option">{{ form.urgent_reward() }}<span><strong>Act immediately to claim a reward, cashback, or refund</strong><small>Pressure and unexpected rewards are reasons to stop and verify.</small></span></label>
+      </fieldset>
+      {{ form.submit(class_='button button-primary button-wide safety-submit') }}
+    </form>
+  </section>
+
+  <aside class="safety-side">
+    <section class="safety-card safety-privacy"><div class="safety-side-icon" aria-hidden="true">✓</div><h2>Keep your details private</h2><p>This check does not ask for a UPI ID, phone number, QR image, account information, PIN, or OTP. Your answers are used to show guidance and are not saved in the app database.</p></section>
+    <section class="safety-card"><div class="safety-kicker">OFFICIAL GUIDANCE</div><h2>Use a trusted source</h2><p>NPCI explains common UPI fraud tactics, including QR codes and fake cashback claims.</p><a class="safety-source-link" href="https://www.npci.org.in/fraud-awareness" target="_blank" rel="noopener noreferrer">Read NPCI fraud awareness <span aria-hidden="true">↗</span></a><div class="safety-rule"><strong>Remember</strong><span>Never share your UPI PIN or OTP. Check the payee name and amount in your own UPI app before approving a payment.</span></div></section>
+  </aside>
+</div>
+<p class="safety-disclaimer">This is an educational warning-sign check. It cannot verify a person, QR code, request, or transaction, and it cannot guarantee that a situation is safe.</p>
+{% endblock %}

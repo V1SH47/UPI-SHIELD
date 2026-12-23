@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="UPI Shield academic transaction risk assessment prototype">
+  <meta name="description" content="Check common UPI scam warning signs and find official reporting guidance. Transaction scoring is a separate research demo.">
   <title>{% block title %}UPI Shield{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  {% if request.endpoint == 'safety.check' %}<link rel="stylesheet" href="{{ url_for('static', filename='css/safety.css') }}">{% endif %}
   {% block head %}{% endblock %}
 </head>
 <body>
@@ -17,6 +18,7 @@
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="{{ url_for('dashboard.index') }}"><span class="brand-mark">U</span><span>upi<span class="brand-accent">shield</span></span></a>
       <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Consumer safety"><a class="nav-item {{ 'active' if request.endpoint == 'safety.check' else '' }}" href="{{ url_for('safety.check') }}"><span>!</span> UPI safety check</a></nav>
       <nav class="side-nav" aria-label="Main navigation">
         <a class="nav-item {{ 'active' if request.endpoint == 'dashboard.index' else '' }}" href="{{ url_for('dashboard.index') }}"><span>◫</span> Overview</a>
         <a class="nav-item {{ 'active' if request.endpoint == 'transactions.analyze' else '' }}" href="{{ url_for('transactions.analyze') }}"><span>⌁</span> Analyze transaction</a>
@@ -49,6 +51,11 @@
         {% block content %}{% endblock %}
       </main>
     </div>
+  </div>
+{% elif request.endpoint == 'safety.check' %}
+  <div class="public-layout">
+    <header class="public-header"><a class="brand" href="{{ url_for('safety.check') }}"><span class="brand-mark">U</span><span>upi<span class="brand-accent">shield</span></span></a><nav aria-label="Account"><a class="public-header-link" href="{{ url_for('auth.login') }}">Sign in</a><a class="button button-secondary button-small" href="{{ url_for('auth.register') }}">Create account</a></nav></header>
+    <main class="public-content">{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash flash-{{ category }}" role="status">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}{{ self.content() }}</main>
   </div>
 {% else %}
   <main class="auth-layout">

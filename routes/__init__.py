@@ -7,6 +7,7 @@ from routes.auth import auth_bp
 from routes.dashboard import dashboard_bp
 from routes.model_performance import model_bp
 from routes.profile import profile_bp
+from routes.safety import safety_bp
 from routes.transactions import transactions_bp
 
 
@@ -20,5 +21,6 @@ def register_routes(app) -> None:
         admin_bp,
         model_bp,
         profile_bp,
+        safety_bp,
     ):
         app.register_blueprint(blueprint)

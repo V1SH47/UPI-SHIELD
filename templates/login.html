@@ -7,5 +7,6 @@
   <div class="field">{{ form.password.label }}{{ form.password(placeholder='Enter your password', autocomplete='current-password') }}{% for error in form.password.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
   {{ form.submit(class_='button button-primary button-wide') }}
 </form><p class="auth-switch">New to UPI Shield? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+<p class="auth-switch"><a href="{{ url_for('safety.check') }}">Check common UPI scam warning signs</a></p>
 <p class="auth-disclaimer">This is an academic PaySim proxy. It does not connect to UPI or banking services.</p>
 {% endblock %}

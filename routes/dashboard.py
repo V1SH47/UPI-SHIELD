@@ -1,7 +1,7 @@
 """Database-backed dashboard."""
 
-from flask import Blueprint, render_template
-from flask_login import current_user, login_required
+from flask import Blueprint, redirect, render_template, url_for
+from flask_login import current_user
 from sqlalchemy import select
 from sqlalchemy.orm import joinedload
 
@@ -13,8 +13,9 @@ dashboard_bp = Blueprint("dashboard", __name__)
 
 
 @dashboard_bp.get("/")
-@login_required
 def index():
+    if not current_user.is_authenticated:
+        return redirect(url_for("safety.check"))
     metrics = dashboard_metrics(current_user.id)
     recent = db.session.scalars(
         select(Transaction).options(joinedload(Transaction.prediction))
