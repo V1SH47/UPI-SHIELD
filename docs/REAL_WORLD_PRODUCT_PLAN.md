@@ -33,7 +33,7 @@ Some public projects advertise a 2024 UPI CSV with transaction-level fields and 
 
 ## Bank and UPI provider path
 
-The bank-connected service needs a partner to supply authorized events and participate in integration and operational review. NPCI's published guidance says a TPAP seeks onboarding through a sponsor bank, and merchants accepting UPI partner with an acquiring bank. This local project has neither relationship, so a real-time bank or UPI decision endpoint cannot be enabled from this repository alone.
+The bank-connected service needs a partner to supply authorized events and participate in integration and operational review. NPCI's published guidance says a TPAP seeks onboarding through a sponsor bank, and merchants accepting UPI partner with an acquiring bank. NPCI also says standalone use of UPI APIs for purposes other than their intended use requires specific approval. This local project has neither relationship nor approved API access, so a real-time bank or UPI decision endpoint cannot be enabled from this repository alone.
 
 After a partner is secured, a provider adapter can be designed against that partner's actual interface: authenticated transport, signed event identity, idempotency, strict timeouts, safe fallback behavior, minimal data retention, monitoring, and a documented human escalation path. The adapter should remain disabled until the partner approves a sandbox and credentials.
 
@@ -47,6 +47,7 @@ After a partner is secured, a provider adapter can be designed against that part
 ## Public references checked
 
 - [NPCI UPI FAQs](https://www.npci.org.in/what-we-do/upi/faqs): UPI provider and merchant onboarding guidance.
+- [NPCI UPI API usage circular](https://www.npci.org.in/uploads/UPI_OC_No_215_A_FY_2025_26_Guidelines_on_usage_of_UPI_AP_Is_51f4521ef0.pdf): member API usage and approval constraints.
 - [NPCI fraud awareness](https://www.npci.org.in/fraud-awareness): scam warning signs, including QR and fake reward tactics.
 - [RBI Payment System Indicators](https://rbi.org.in/SCRIPTs/PSIUserView.aspx?Id=65): aggregate payment and reported-fraud statistics; the page notes that the fraud figures do not include attempts.
 - [Kaggle UPI Transactions 2024 listing](https://www.kaggle.com/datasets/skullagos5246/upi-transactions-2024-dataset) and [a public project using the file](https://github.com/MohammedMutee/upi-fraud-detection): dataset candidate whose synthetic/simulated provenance and labels need independent verification.
