@@ -1,0 +1,120 @@
+{
+  "source_file": "PS_20174392719_1491204439457_log.csv",
+  "file_bytes": 493534783,
+  "sha256": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+  "columns": [
+    "step",
+    "type",
+    "amount",
+    "nameOrig",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "nameDest",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "isFraud",
+    "isFlaggedFraud"
+  ],
+  "data_types": {
+    "step": "int64",
+    "type": "object",
+    "amount": "float64",
+    "nameOrig": "object",
+    "oldbalanceOrg": "float64",
+    "newbalanceOrig": "float64",
+    "nameDest": "object",
+    "oldbalanceDest": "float64",
+    "newbalanceDest": "float64",
+    "isFraud": "int64",
+    "isFlaggedFraud": "int64"
+  },
+  "rows": 6362620,
+  "missing_values": {
+    "step": 0,
+    "type": 0,
+    "amount": 0,
+    "nameOrig": 0,
+    "oldbalanceOrg": 0,
+    "newbalanceOrig": 0,
+    "nameDest": 0,
+    "oldbalanceDest": 0,
+    "newbalanceDest": 0,
+    "isFraud": 0,
+    "isFlaggedFraud": 0
+  },
+  "duplicate_rows_by_64_bit_pandas_fingerprint": 0,
+  "fraud_label_counts": {
+    "0": 6354407,
+    "1": 8213
+  },
+  "fraud_rate": 0.001290820448180152,
+  "flagged_label_counts": {
+    "0": 6362604,
+    "1": 16
+  },
+  "invalid_label_rows": 0,
+  "invalid_amount_rows": 0,
+  "invalid_step_rows": 0,
+  "transaction_type_counts": {
+    "PAYMENT": 2151495,
+    "CASH_OUT": 2237500,
+    "CASH_IN": 1399284,
+    "TRANSFER": 532909,
+    "DEBIT": 41432
+  },
+  "fraud_counts_by_type": {
+    "CASH_OUT": 4116,
+    "TRANSFER": 4097
+  },
+  "step_min": 1,
+  "step_max": 743,
+  "amount": {
+    "count": 6362620,
+    "minimum": 0.0,
+    "maximum": 92445516.64,
+    "mean": 179861.90354913071,
+    "standard_deviation": 603858.1840093511,
+    "sample_size_for_quantiles_and_plot": 160000,
+    "sample_quantiles": {
+      "0.5": 74456.48,
+      "0.9": 364981.06600000017,
+      "0.99": 1623118.6671000016,
+      "0.999": 9241227.814259894
+    },
+    "sample_iqr": 195268.43000000002,
+    "sample_tukey_outlier_upper_bound": 501604.10250000004,
+    "sample_tukey_outlier_rate": 0.053275
+  },
+  "numeric_correlation_columns": [
+    "step",
+    "amount",
+    "isFraud",
+    "isFlaggedFraud"
+  ],
+  "numeric_correlation_matrix": [
+    [
+      1.0,
+      0.022372994674588222,
+      0.031577568632688846,
+      0.003277415392336059
+    ],
+    [
+      0.022372994674588222,
+      1.0,
+      0.07668842884028504,
+      0.012294602501427094
+    ],
+    [
+      0.031577568632688846,
+      0.07668842884028504,
+      1.0,
+      0.044109196513809
+    ],
+    [
+      0.003277415392336059,
+      0.012294602501427094,
+      0.044109196513809,
+      1.0
+    ]
+  ]
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="UPI Shield academic transaction risk assessment prototype">
+  <title>{% block title %}UPI Shield{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+{% if current_user.is_authenticated %}
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="{{ url_for('dashboard.index') }}"><span class="brand-mark">U</span><span>upi<span class="brand-accent">shield</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-item {{ 'active' if request.endpoint == 'dashboard.index' else '' }}" href="{{ url_for('dashboard.index') }}"><span>◫</span> Overview</a>
+        <a class="nav-item {{ 'active' if request.endpoint == 'transactions.analyze' else '' }}" href="{{ url_for('transactions.analyze') }}"><span>⌁</span> Analyze transaction</a>
+        <a class="nav-item {{ 'active' if request.endpoint == 'transactions.history' else '' }}" href="{{ url_for('transactions.history') }}"><span>▤</span> Transaction history</a>
+        <a class="nav-item {{ 'active' if request.endpoint == 'analytics.index' else '' }}" href="{{ url_for('analytics.index') }}"><span>◴</span> Fraud analytics</a>
+        <a class="nav-item {{ 'active' if request.endpoint == 'alerts.index' else '' }}" href="{{ url_for('alerts.index') }}"><span>♧</span> Alerts</a>
+        <a class="nav-item {{ 'active' if request.endpoint == 'model.performance' else '' }}" href="{{ url_for('model.performance') }}"><span>⌘</span> Model performance</a>
+      </nav>
+      {% if current_user.is_admin %}
+      <div class="side-label side-label-spaced">ADMINISTRATION</div>
+      <nav class="side-nav" aria-label="Admin navigation">
+        <a class="nav-item {{ 'active' if request.endpoint and request.endpoint.startswith('admin.') else '' }}" href="{{ url_for('admin.index') }}"><span>▦</span> Admin panel</a>
+        <a class="nav-item" href="{{ url_for('admin.users') }}"><span>♙</span> Users</a>
+        <a class="nav-item" href="{{ url_for('admin.logs') }}"><span>☷</span> Activity log</a>
+      </nav>
+      {% endif %}
+      <div class="sidebar-bottom">
+        <div class="prototype-note"><span class="status-dot"></span><div><strong>Academic prototype</strong><small>PaySim mobile-money proxy</small></div></div>
+        <a class="nav-item" href="{{ url_for('profile.index') }}"><span>⚙</span> Profile & settings</a>
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="nav-item nav-button" type="submit"><span>⇥</span> Sign out</button>
+        </form>
+      </div>
+    </aside>
+    <div class="main-column">
+      <header class="topbar"><button class="menu-toggle" type="button" aria-label="Toggle menu" data-menu-toggle>☰</button><div class="breadcrumb">UPI Shield <span>/</span> <strong>{% block page_name %}Overview{% endblock %}</strong></div><div class="topbar-user"><span class="avatar">{{ current_user.username[:1]|upper }}</span><div><strong>{{ current_user.username }}</strong><small>{{ current_user.role|title }}</small></div></div></header>
+      <main class="page-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash flash-{{ category }}" role="status">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+{% else %}
+  <main class="auth-layout">
+    <section class="auth-art"><a class="brand" href="{{ url_for('auth.login') }}"><span class="brand-mark">U</span><span>upi<span class="brand-accent">shield</span></span></a><div class="auth-art-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> FRAUD RISK INTELLIGENCE</div><h1>See the signal.<br><span>Understand the risk.</span></h1><p>A machine learning research prototype for transaction pattern analysis.</p><div class="auth-orbit"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="orbit-core">U</div><span class="orbit-node node-a">ML</span><span class="orbit-node node-b">↗</span><span class="orbit-node node-c">⌁</span></div></div><div class="auth-art-foot">UPI SHIELD <span>•</span> ACADEMIC PROJECT</div></section>
+    <section class="auth-form-wrap"><div class="auth-form-inner">{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash flash-{{ category }}" role="status">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}{% block auth_content %}{% endblock %}</div></section>
+  </main>
+{% endif %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" defer></script>
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

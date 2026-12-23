@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Analyze transaction · UPI Shield{% endblock %}{% block page_name %}Transaction analysis{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">MODEL ANALYSIS</div><h1>Analyze a transaction</h1><p>Enter only the fields supported by the trained PaySim model.</p></div></div>
+<div class="notice-banner"><span class="notice-icon">!</span><span><strong>Proxy inputs only.</strong> “Simulation hour” and amount use the PaySim dataset conventions; its currency is unspecified. Do not enter real account details, PINs, OTPs, device data, or location information.</span></div>
+<div class="form-layout"><section class="panel form-panel"><div class="panel-heading"><div><h2>Transaction details</h2><p>All fields are required.</p></div><span class="step-badge">STEP 01</span></div>
+<form method="post" class="form-stack">{{ form.hidden_tag() }}
+  <div class="field"><label for="step">{{ form.step.label.text }}</label>{{ form.step(id='step', placeholder='For example: 145', min=1, max=743) }}<small>Observed PaySim simulation step from 1 to 743. One step represents one simulated hour.</small>{% for error in form.step.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+  <div class="field"><label for="transaction_type">{{ form.transaction_type.label.text }}</label>{{ form.transaction_type(id='transaction_type') }}{% for error in form.transaction_type.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+  <div class="field"><label for="amount">{{ form.amount.label.text }}</label><div class="input-prefix"><span>¤</span>{{ form.amount(id='amount', placeholder='0.00', min=0, step='0.01') }}</div><small>PaySim does not identify this amount as INR.</small>{% for error in form.amount.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+  <button class="button button-primary button-wide" type="submit">Run model analysis <span>→</span></button>
+</form></section>
+<aside class="panel model-context"><div class="model-icon">⌘</div><div class="eyebrow">ACTIVE RESEARCH MODEL</div><h2>XGBoost</h2><p>Trained on a synthetic mobile-money dataset and selected by validation PR-AUC.</p><div class="context-divider"></div><div class="context-stat"><span>Input features</span><strong>3</strong></div><div class="context-stat"><span>Dataset</span><strong>PaySim</strong></div><div class="context-stat"><span>Latest held-out PR-AUC</span><strong>0.334</strong></div><div class="context-warning">The recall-oriented threshold produced 6.6% precision on the held-out test period. Treat alerts as research signals only.</div><a class="text-link" href="{{ url_for('model.performance') }}">View evaluation details →</a></aside></div>
+{% endblock %}

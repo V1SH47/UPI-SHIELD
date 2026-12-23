@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Activity log · UPI Shield{% endblock %}{% block page_name %}Activity log{% endblock %}
+{% block content %}<div class="page-heading"><div><div class="eyebrow">ADMINISTRATION</div><h1>System activity</h1><p>Recorded administrative actions.</p></div></div><section class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>ADMIN</th><th>ACTION</th><th>DETAILS</th><th>DATE</th></tr></thead><tbody>{% for log in logs %}<tr><td>{{ log.admin.username }}</td><td>{{ log.action }}</td><td>{{ log.details }}</td><td>{{ log.created_at.strftime('%Y-%m-%d %H:%M') }}</td></tr>{% else %}<tr><td colspan="4" class="empty-state">No admin actions have been recorded.</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}
